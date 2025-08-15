@@ -8,30 +8,6 @@
   ],
   "routes": [
     {
-      "src": "/api/(.*)",
-      "dest": "src/main.ts"
-    },
-    {
-      "src": "/swagger-ui.css",
-      "dest": "node_modules/swagger-ui-dist/swagger-ui.css"
-    },
-    {
-      "src": "/swagger-ui-bundle.js",
-      "dest": "node_modules/swagger-ui-dist/swagger-ui-bundle.js"
-    },
-    {
-      "src": "/swagger-ui-standalone-preset.js",
-      "dest": "node_modules/swagger-ui-dist/swagger-ui-standalone-preset.js"
-    },
-    {
-      "src": "/favicon-16x16.png",
-      "dest": "node_modules/swagger-ui-dist/favicon-16x16.png"
-    },
-    {
-      "src": "/favicon-32x32.png",
-      "dest": "node_modules/swagger-ui-dist/favicon-32x32.png"
-    },
-    {
       "src": "/(.*)",
       "dest": "src/main.ts"
     }

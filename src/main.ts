@@ -41,8 +41,14 @@ const darkThemeCss = theme.getBuffer('dark' as SwaggerThemeName);
   SwaggerModule.setup('api', app, document, {
     customCss: darkThemeCss,
     customSiteTitle: 'Task Management API Documentation',
-    customJs: '/swagger-ui-bundle.js',
-    customCssUrl: '/swagger-ui.css',
+    customfavIcon: 'https://nestjs.com/img/logo_text.svg',
+    customJs: [
+      'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-bundle.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui-standalone-preset.min.js',
+    ],
+    customCssUrl: [
+      'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/4.15.5/swagger-ui.min.css',
+    ],
     swaggerOptions: {
       persistAuthorization: true,
       docExpansion: 'none',
