@@ -6,11 +6,16 @@ import { ConfigService } from '@nestjs/config';
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
     constructor(private readonly configService: ConfigService) {
+        const publicKey = configService.get<string>('JWT_PUBLIC_KEY');
+        
+        if (!publicKey) {
+            throw new Error('JWT_PUBLIC_KEY environment variable is required');
+        }
+
         super({
             jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
             ignoreExpiration: false,
-            
-            secretOrKey: configService.get<string>('JWT_PUBLIC_KEY'),
+            secretOrKey: publicKey,
             algorithms: ['RS256'],
         });
     }

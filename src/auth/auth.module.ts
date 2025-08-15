@@ -14,14 +14,24 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
     ConfigModule.forRoot(),
     JwtModule.registerAsync({
       imports: [ConfigModule],
-      useFactory: async (configService: ConfigService) => ({
-        privateKey: configService.get<string>('JWT_PRIVATE_KEY'),
-        publicKey: configService.get<string>('JWT_PUBLIC_KEY'),
-        signOptions: {
-          expiresIn: configService.get<string>('JWT_EXPIRES_IN'),
-          algorithm: 'RS256',
-        },
-      }),
+      useFactory: async (configService: ConfigService) => {
+        const privateKey = configService.get<string>('JWT_PRIVATE_KEY');
+        const publicKey = configService.get<string>('JWT_PUBLIC_KEY');
+        const expiresIn = configService.get<string>('JWT_EXPIRES_IN') || '1h';
+
+        if (!privateKey || !publicKey) {
+          throw new Error('JWT_PRIVATE_KEY and JWT_PUBLIC_KEY environment variables are required');
+        }
+
+        return {
+          privateKey,
+          publicKey,
+          signOptions: {
+            expiresIn,
+            algorithm: 'RS256',
+          },
+        };
+      },
       inject: [ConfigService],
     }),
   ],
