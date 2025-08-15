@@ -7,7 +7,6 @@ import { SwaggerTheme, SwaggerThemeName } from 'swagger-themes';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Enable CORS
   app.enableCors({
     origin: process.env.CORS_ORIGIN || '*',
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
@@ -42,6 +41,8 @@ const darkThemeCss = theme.getBuffer('dark' as SwaggerThemeName);
   SwaggerModule.setup('api', app, document, {
     customCss: darkThemeCss,
     customSiteTitle: 'Task Management API Documentation',
+    customJs: '/swagger-ui-bundle.js',
+    customCssUrl: '/swagger-ui.css',
     swaggerOptions: {
       persistAuthorization: true,
       docExpansion: 'none',
